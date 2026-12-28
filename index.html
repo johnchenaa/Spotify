@@ -304,39 +304,42 @@
     }
 
     function renderPlaylists(playlists) {
-        const grid = document.getElementById('playlist-grid');
-        grid.innerHTML = '';
+    const grid = document.getElementById('playlist-grid');
+    grid.innerHTML = '';
 
-        playlists.forEach((playlist, index) => {
-            const imageUrl = playlist.images[0]?.url || 'https://via.placeholder.com/300x300/1DB954/000000?text=No+Cover';
-            const name = playlist.name || 'Untitled Playlist';
-            const tracks = playlist.tracks.total;
-            const owner = playlist.owner.display_name;
-            const url = playlist.external_urls.spotify;
+    playlists.forEach((playlist, index) => {
+        // Pakai optional chaining (?.) biar nggak error kalau datanya undefined
+        const imageUrl = playlist.images?.[0]?.url || 'https://via.placeholder.com/300x300/1DB954/000000?text=No+Cover';
+        const name = playlist.name || 'Untitled Playlist';
+        const tracks = playlist.tracks?.total || 0; // FIX: Pakai ?. dan default 0
+        const owner = playlist.owner?.display_name || 'Unknown'; // FIX: Pakai ?.
+        const url = playlist.external_urls?.spotify || '#';
+        const description = playlist.description || '';
 
-            const card = document.createElement('div');
-            card.className = 'playlist-card rounded-2xl p-5 cursor-pointer group';
-            card.setAttribute('data-aos', 'fade-up');
-            card.setAttribute('data-aos-delay', (index * 50).toString());
-            
-            card.innerHTML = `
-                <div class="relative mb-4 overflow-hidden rounded-xl aspect-square">
-                    <img src="${imageUrl}" alt="${name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                    <div class="play-btn-overlay absolute inset-0 bg-black/40 flex items-center justify-center">
-                        <a href="${url}" target="_blank" class="bg-[#1DB954] text-black w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transform hover:scale-110 transition">
-                            <i class="fa-solid fa-play text-2xl ml-1"></i>
-                        </a>
-                    </div>
-                </div>
-                <h3 class="font-bold text-lg truncate mb-1 group-hover:text-[#1DB954] transition">${name}</h3>
-                <p class="text-sm text-gray-400 truncate">By ${owner} • ${tracks} lagu</p>
-            `;
-
-            grid.appendChild(card);
-        });
+        const card = document.createElement('div');
+        card.className = 'playlist-card rounded-2xl p-5 cursor-pointer group';
+        card.setAttribute('data-aos', 'fade-up');
+        card.setAttribute('data-aos-delay', (index * 50).toString());
         
-        AOS.refresh();
-    }
+        card.innerHTML = `
+            <div class="relative mb-4 overflow-hidden rounded-xl aspect-square">
+                <img src="${imageUrl}" alt="${name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="play-btn-overlay absolute inset-0 bg-black/40 flex items-center justify-center">
+                    <a href="${url}" target="_blank" class="bg-[#1DB954] text-black w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transform hover:scale-110 transition">
+                        <i class="fa-solid fa-play text-2xl ml-1"></i>
+                    </a>
+                </div>
+            </div>
+            <h3 class="font-bold text-lg truncate mb-1 group-hover:text-[#1DB954] transition">${name}</h3>
+            <p class="text-sm text-gray-400 truncate">By ${owner} • ${tracks} lagu</p>
+            ${description ? `<p class="text-xs text-gray-500 mt-2 line-clamp-2">${description}</p>` : ''}
+        `;
+
+        grid.appendChild(card);
+    });
+    
+    AOS.refresh();
+}
 </script>
 </body>
 </html>
