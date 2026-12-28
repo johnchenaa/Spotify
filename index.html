@@ -3,35 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jhonn's Sonic Universe</title>
+    <title>Jhon Sonic Universe</title>
     
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- AOS Animation -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800;900&display=swap" rel="stylesheet">
     
     <style>
         * { font-family: 'Montserrat', sans-serif; }
+        
+        /* CSS Variables untuk Theme */
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --text-primary: #fff;
+            --text-secondary: #b3b3b3;
+            --accent: #1DB954;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+        
+        [data-theme="light"] {
+            --bg-primary: #f5f5f5;
+            --bg-secondary: #ffffff;
+            --bg-card: rgba(0, 0, 0, 0.05);
+            --text-primary: #121212;
+            --text-secondary: #535353;
+            --accent: #1DB954;
+            --border: rgba(0, 0, 0, 0.1);
+        }
+        
         body { 
-            background-color: #0a0a0a;
-            color: #fff;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
             overflow-x: hidden;
-            transition: background 1s ease;
+            transition: background 0.5s ease, color 0.5s ease;
         }
 
-        /* Dynamic Background Gradient */
+        /* Dynamic Background */
         .dynamic-bg {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
             z-index: -2;
             transition: background 1.5s ease;
-            background: radial-gradient(circle at 20% 30%, #1DB954 0%, transparent 50%),
-                        radial-gradient(circle at 80% 70%, #191414 0%, transparent 50%),
-                        #0a0a0a;
+            background: radial-gradient(circle at 20% 30%, var(--accent) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, var(--bg-secondary) 0%, transparent 50%),
+                        var(--bg-primary);
         }
         .dynamic-bg::after {
             content: '';
@@ -39,6 +57,9 @@
             inset: 0;
             background: rgba(10, 10, 10, 0.7);
             backdrop-filter: blur(50px);
+        }
+        [data-theme="light"] .dynamic-bg::after {
+            background: rgba(245, 245, 245, 0.7);
         }
 
         /* Floating Orbs */
@@ -51,7 +72,7 @@
             animation: float 20s infinite ease-in-out;
             transition: background 2s ease;
         }
-        .orb-1 { width: 500px; height: 500px; background: #1DB954; top: -150px; left: -150px; }
+        .orb-1 { width: 500px; height: 500px; background: var(--accent); top: -150px; left: -150px; }
         .orb-2 { width: 600px; height: 600px; background: #535353; bottom: -200px; right: -200px; animation-delay: -7s; }
 
         @keyframes float {
@@ -62,27 +83,28 @@
 
         /* Scrollbar */
         ::-webkit-scrollbar { width: 10px; }
-        ::-webkit-scrollbar-track { background: #0a0a0a; }
-        ::-webkit-scrollbar-thumb { background: #1DB954; border-radius: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
 
         /* Glassmorphism */
         .glass {
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--bg-card);
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
         }
 
         /* Playlist Card */
         .playlist-card {
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--bg-card);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
         }
         .playlist-card:hover {
             transform: translateY(-10px) scale(1.02);
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(29, 185, 84, 0.1);
             box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border-color: var(--accent);
         }
         .play-btn-overlay {
             opacity: 0;
@@ -94,7 +116,7 @@
             transform: translateY(0);
         }
 
-        /* Now Playing Animation */
+        /* Vinyl Animation */
         .vinyl {
             animation: spin 8s linear infinite;
             animation-play-state: paused;
@@ -105,7 +127,7 @@
         /* Wave Animation */
         .wave-bar {
             width: 4px;
-            background: linear-gradient(to top, #1DB954, #1ed760);
+            background: linear-gradient(to top, var(--accent), #1ed760);
             border-radius: 2px;
             animation: wave 1s ease-in-out infinite;
         }
@@ -140,19 +162,19 @@
 
         /* Stat Card */
         .stat-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
             transition: all 0.3s ease;
         }
         .stat-card:hover {
             background: rgba(29, 185, 84, 0.1);
-            border-color: #1DB954;
+            border-color: var(--accent);
             transform: translateY(-5px);
         }
 
-        /* Hero Title Animation */
+        /* Hero Title */
         .hero-title {
-            background: linear-gradient(90deg, #fff 0%, #1DB954 50%, #fff 100%);
+            background: linear-gradient(90deg, var(--text-primary) 0%, var(--accent) 50%, var(--text-primary) 100%);
             background-size: 200% auto;
             -webkit-background-clip: text;
             background-clip: text;
@@ -166,7 +188,7 @@
         /* Pulse Ring */
         .pulse-ring {
             position: absolute;
-            border: 2px solid #1DB954;
+            border: 2px solid var(--accent);
             border-radius: 50%;
             animation: pulse 2s ease-out infinite;
         }
@@ -174,9 +196,75 @@
             0% { width: 100%; height: 100%; opacity: 1; }
             100% { width: 200%; height: 200%; opacity: 0; }
         }
+
+        /* Top Artist/Track Card */
+        .top-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        .top-card:hover {
+            background: rgba(29, 185, 84, 0.1);
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        /* Recently Played Item */
+        .recent-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        .recent-item:hover {
+            background: rgba(29, 185, 84, 0.1);
+            border-color: var(--accent);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 200;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .theme-toggle:hover {
+            background: var(--accent);
+            transform: rotate(180deg);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .mini-player {
+                width: 280px;
+                bottom: 10px;
+                right: 10px;
+            }
+            .theme-toggle {
+                width: 40px;
+                height: 40px;
+                top: 10px;
+                right: 10px;
+            }
+        }
     </style>
 </head>
 <body>
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle">
+        <i id="theme-icon" class="fa-solid fa-moon text-xl"></i>
+    </button>
 
     <!-- Dynamic Background -->
     <div class="dynamic-bg" id="dynamic-bg"></div>
@@ -191,9 +279,9 @@
                 <div class="pulse-ring absolute inset-0"></div>
             </div>
             <h1 class="text-5xl font-black mb-2 hero-title">Sonic Universe</h1>
-            <p class="text-gray-400 text-sm mb-6">Ruang Music Jhonn</p>
-            <p class="text-gray-300 mb-8 text-sm leading-relaxed">
-                Jelajahi playlist, vibe, dan lagu-lagu yang menemani hari-hariku. Connect dengan akun Spotify untuk melihat koleksinya secara real-time.
+            <p class="text-sm mb-6" style="color: var(--text-secondary);">Ruang Music Jhon</p>
+            <p class="mb-8 text-sm leading-relaxed" style="color: var(--text-secondary);">
+                Jelajahi playlistku, vibe, dan lagu-lagu yang menemani hari-hariku.
             </p>
             <button id="login-btn" class="w-full bg-[#1DB954] hover:bg-[#1ed760] text-black font-bold py-4 px-6 rounded-full transition-all transform hover:scale-105 shadow-lg shadow-green-500/30 flex items-center justify-center gap-3">
                 <i class="fa-brands fa-spotify text-2xl"></i>
@@ -205,23 +293,21 @@
     <!-- ==================== DASHBOARD VIEW ==================== -->
     <div id="dashboard-view" class="hidden min-h-screen">
         
-        <!-- HERO SECTION (Home Utama) -->
+        <!-- HERO SECTION -->
         <section class="relative min-h-screen flex items-center justify-center p-6 md:p-12 overflow-hidden">
             <div class="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
                 
-                <!-- Left: Now Playing -->
                 <div data-aos="fade-right">
                     <p class="text-[#1DB954] font-bold tracking-widest text-sm mb-3 flex items-center gap-2">
                         <span class="w-2 h-2 bg-[#1DB954] rounded-full animate-pulse"></span>
                         NOW PLAYING
                     </p>
-                    <h1 class="text-5xl md:text-7xl font-black mb-4 leading-tight">
+                    <h1 class="text-4xl md:text-7xl font-black mb-4 leading-tight">
                         <span id="np-title" class="hero-title">Loading...</span>
                     </h1>
-                    <p id="np-artist" class="text-xl text-gray-400 mb-2">-</p>
-                    <p id="np-album" class="text-sm text-gray-500 mb-6">-</p>
+                    <p id="np-artist" class="text-lg md:text-xl mb-2" style="color: var(--text-secondary);">-</p>
+                    <p id="np-album" class="text-sm mb-6" style="color: var(--text-secondary);">-</p>
                     
-                    <!-- Wave Animation -->
                     <div class="flex items-end gap-1 h-12 mb-6">
                         <div class="wave-bar"></div>
                         <div class="wave-bar"></div>
@@ -236,19 +322,16 @@
                     </a>
                 </div>
 
-                <!-- Right: Vinyl Cover -->
                 <div class="relative flex items-center justify-center" data-aos="fade-left">
                     <div class="relative">
-                        <div id="np-cover-wrapper" class="w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden shadow-2xl shadow-green-500/30">
+                        <div id="np-cover-wrapper" class="w-64 h-64 md:w-96 md:h-96 rounded-full overflow-hidden shadow-2xl shadow-green-500/30">
                             <img id="np-cover" src="https://via.placeholder.com/400/1DB954/000000?text=♪" alt="Cover" class="w-full h-full object-cover vinyl">
                         </div>
-                        <!-- Center hole -->
-                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-[#0a0a0a] rounded-full border-4 border-[#1a1a1a]"></div>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full border-4" style="background: var(--bg-primary); border-color: #1a1a1a;"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Scroll Indicator -->
             <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
                 <i class="fa-solid fa-chevron-down text-2xl text-[#1DB954]"></i>
             </div>
@@ -257,32 +340,80 @@
         <!-- STATS SECTION -->
         <section class="py-20 px-6 md:px-12">
             <div class="max-w-6xl mx-auto">
-                <h2 class="text-4xl font-black mb-2 text-center" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-black mb-2 text-center" data-aos="fade-up">
                     My <span class="text-[#1DB954]">Music Stats</span>
                 </h2>
-                <p class="text-gray-400 text-center mb-12" data-aos="fade-up">Data real-time dari koleksi musik saya</p>
+                <p class="text-center mb-12" style="color: var(--text-secondary);" data-aos="fade-up">Data real-time dari koleksi musik saya</p>
                 
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div class="stat-card rounded-2xl p-6 text-center" data-aos="zoom-in" data-aos-delay="0">
                         <i class="fa-solid fa-list text-3xl text-[#1DB954] mb-3"></i>
                         <p class="text-3xl font-black" id="stat-playlists">0</p>
-                        <p class="text-sm text-gray-400 mt-1">Playlists</p>
+                        <p class="text-sm mt-1" style="color: var(--text-secondary);">Playlists</p>
                     </div>
                     <div class="stat-card rounded-2xl p-6 text-center" data-aos="zoom-in" data-aos-delay="100">
                         <i class="fa-solid fa-music text-3xl text-[#1DB954] mb-3"></i>
                         <p class="text-3xl font-black" id="stat-tracks">0</p>
-                        <p class="text-sm text-gray-400 mt-1">Total Tracks</p>
+                        <p class="text-sm mt-1" style="color: var(--text-secondary);">Total Tracks</p>
                     </div>
                     <div class="stat-card rounded-2xl p-6 text-center" data-aos="zoom-in" data-aos-delay="200">
                         <i class="fa-solid fa-clock text-3xl text-[#1DB954] mb-3"></i>
                         <p class="text-3xl font-black" id="stat-hours">0</p>
-                        <p class="text-sm text-gray-400 mt-1">Hours of Music</p>
+                        <p class="text-sm mt-1" style="color: var(--text-secondary);">Hours of Music</p>
                     </div>
                     <div class="stat-card rounded-2xl p-6 text-center" data-aos="zoom-in" data-aos-delay="300">
                         <i class="fa-solid fa-heart text-3xl text-[#1DB954] mb-3"></i>
                         <p class="text-3xl font-black" id="stat-followers">0</p>
-                        <p class="text-sm text-gray-400 mt-1">Followers</p>
+                        <p class="text-sm mt-1" style="color: var(--text-secondary);">Followers</p>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOP ARTISTS & TRACKS -->
+        <section class="py-20 px-6 md:px-12">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-black mb-2 text-center" data-aos="fade-up">
+                    My <span class="text-[#1DB954]">Top Vibes</span>
+                </h2>
+                <p class="text-center mb-12" style="color: var(--text-secondary);" data-aos="fade-up">Artis & lagu yang paling sering aku dengerin</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Top Artists -->
+                    <div data-aos="fade-right">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                            <i class="fa-solid fa-microphone text-[#1DB954]"></i>
+                            Top Artists
+                        </h3>
+                        <div id="top-artists" class="grid grid-cols-2 gap-4">
+                            <!-- Generated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Top Tracks -->
+                    <div data-aos="fade-left">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                            <i class="fa-solid fa-music text-[#1DB954]"></i>
+                            Top Tracks
+                        </h3>
+                        <div id="top-tracks" class="space-y-3">
+                            <!-- Generated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECENTLY PLAYED -->
+        <section class="py-20 px-6 md:px-12">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-black mb-2 text-center" data-aos="fade-up">
+                    <span class="text-[#1DB954]">Recently</span> Played
+                </h2>
+                <p class="text-center mb-12" style="color: var(--text-secondary);" data-aos="fade-up">Lagu yang baru aja aku dengerin</p>
+                
+                <div id="recently-played" class="grid grid-cols-1 md:grid-cols-2 gap-4" data-aos="fade-up">
+                    <!-- Generated by JS -->
                 </div>
             </div>
         </section>
@@ -292,40 +423,40 @@
             <div class="max-w-7xl mx-auto">
                 <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
                     <div data-aos="fade-right">
-                        <h2 class="text-4xl font-black mb-2">
+                        <h2 class="text-3xl md:text-4xl font-black mb-2">
                             My <span class="text-[#1DB954]">Playlists</span>
                         </h2>
-                        <p class="text-gray-400">Kumpulan audio yang mendefinisikan mood & kenanganku</p>
+                        <p style="color: var(--text-secondary);">Kumpulan audio yang mendefinisikan mood & kenanganku</p>
                     </div>
                     
-                    <!-- Search Bar -->
                     <div class="relative w-full md:w-80" data-aos="fade-left">
-                        <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2" style="color: var(--text-secondary);"></i>
                         <input type="text" id="search-input" placeholder="Cari playlist..." 
-                            class="w-full bg-white/5 border border-white/10 rounded-full py-3 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#1DB954] transition">
+                            class="w-full rounded-full py-3 pl-12 pr-4 focus:outline-none focus:border-[#1DB954] transition"
+                            style="background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary);">
                     </div>
                 </div>
 
                 <div id="playlist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                    <!-- Playlist cards akan di-generate oleh JavaScript -->
+                    <!-- Generated by JS -->
                 </div>
 
                 <div id="no-results" class="hidden text-center py-20">
-                    <i class="fa-solid fa-face-sad-tear text-5xl text-gray-600 mb-4"></i>
-                    <p class="text-gray-400">Playlist tidak ditemukan</p>
+                    <i class="fa-solid fa-face-sad-tear text-5xl mb-4" style="color: var(--text-secondary);"></i>
+                    <p style="color: var(--text-secondary);">Playlist tidak ditemukan</p>
                 </div>
 
                 <div id="loading-state" class="hidden text-center py-20">
                     <i class="fa-solid fa-spinner fa-spin text-4xl text-[#1DB954] mb-4"></i>
-                    <p class="text-gray-400">Fetching your sonic vibes...</p>
+                    <p style="color: var(--text-secondary);">Fetching your sonic vibes...</p>
                 </div>
             </div>
         </section>
 
         <!-- Footer -->
-        <footer class="py-10 text-center border-t border-white/5">
-            <p class="text-gray-500 text-sm">Made with <span class="text-[#1DB954]">♥</span> by I Putu Juni Arta Yasa</p>
-            <button id="logout-btn" class="mt-4 text-xs text-gray-600 hover:text-white transition flex items-center gap-2 mx-auto">
+        <footer class="py-10 text-center" style="border-top: 1px solid var(--border);">
+            <p class="text-sm" style="color: var(--text-secondary);">Made with <span class="text-[#1DB954]">-</span> by jhon</p>
+            <button id="logout-btn" class="mt-4 text-xs hover:text-white transition flex items-center gap-2 mx-auto" style="color: var(--text-secondary);">
                 <i class="fa-solid fa-right-from-bracket"></i> Disconnect
             </button>
         </footer>
@@ -340,9 +471,9 @@
                     <img id="mini-cover" src="https://via.placeholder.com/50/1DB954/000000?text=♪" class="w-12 h-12 rounded-lg object-cover">
                     <div class="flex-1 min-w-0">
                         <p id="mini-title" class="text-sm font-bold truncate">Not Playing</p>
-                        <p id="mini-artist" class="text-xs text-gray-400 truncate">-</p>
+                        <p id="mini-artist" class="text-xs truncate" style="color: var(--text-secondary);">-</p>
                     </div>
-                    <button id="mini-close" class="text-gray-400 hover:text-white">
+                    <button id="mini-close" class="hover:text-white" style="color: var(--text-secondary);">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
@@ -357,8 +488,34 @@
 
         // ==================== KONFIGURASI ====================
         const client_id = 'c2ce509bb84a4e3c96d25352c7490496';
-        const redirect_uri = 'https://johnchenaa.github.io/Spotify/'; // GANTI DENGAN URL GITHUB PAGES KAMU
-        const scopes = 'playlist-read-private playlist-read-collaborative user-read-currently-playing user-read-playback-state user-top-read';
+        const redirect_uri = 'https://johnchenaa.github.io/Spotify/'; // GANTI DENGAN URL KAMU
+        const scopes = 'playlist-read-private playlist-read-collaborative user-read-currently-playing user-read-playback-state user-top-read user-read-recently-played';
+
+        // ==================== THEME TOGGLE ====================
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        
+        if (currentTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme');
+            if (theme === 'light') {
+                document.documentElement.removeAttribute('data-theme');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+            }
+        });
 
         // ==================== PKCE HELPERS ====================
         function generateRandomString(length) {
@@ -429,11 +586,17 @@
         async function showDashboard(token) {
             loginView.classList.add('hidden');
             dashboardView.classList.remove('hidden');
+            
+            // Load semua data secara paralel
             await Promise.all([
-                fetchPlaylists(token),
                 fetchNowPlaying(token),
-                fetchUserProfile(token)
+                fetchUserProfile(token),
+                fetchPlaylists(token),
+                fetchTopArtists(token),
+                fetchTopTracks(token),
+                fetchRecentlyPlayed(token)
             ]);
+            
             // Auto-refresh Now Playing setiap 10 detik
             setInterval(() => fetchNowPlaying(token), 10000);
         }
@@ -465,7 +628,6 @@
                 });
                 
                 if (response.status === 204 || response.status > 400) {
-                    // Tidak ada yang lagi diputar
                     updateNowPlayingUI(null);
                     return;
                 }
@@ -501,17 +663,10 @@
                 miniArtist.textContent = track.artists.map(a => a.name).join(', ');
                 miniCover.src = track.album.images[0]?.url || miniCover.src;
                 
-                // Spotify Embed untuk Mini Player
                 miniEmbed.innerHTML = `<iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/${track.id}?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
                 
                 vinyl.classList.add('playing');
-                
-                // Dynamic Background - ambil warna dominan
-                if (track.album.images[0]?.dominant_color) {
-                    updateDynamicBackground(track.album.images[0].dominant_color);
-                } else {
-                    updateDynamicBackground('#1DB954');
-                }
+                updateDynamicBackground('#1DB954');
             } else {
                 title.textContent = 'Nothing Playing';
                 artist.textContent = 'Start playing music on Spotify';
@@ -527,24 +682,31 @@
             const orb1 = document.getElementById('orb-1');
             bg.style.background = `radial-gradient(circle at 20% 30%, ${color}33 0%, transparent 50%),
                                    radial-gradient(circle at 80% 70%, ${color}22 0%, transparent 50%),
-                                   #0a0a0a`;
+                                   var(--bg-primary)`;
             orb1.style.background = color;
         }
 
-        // ==================== USER PROFILE ====================
+        // ==================== USER PROFILE (FIXED!) ====================
         async function fetchUserProfile(token) {
             try {
                 const response = await fetch('https://api.spotify.com/v1/me', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const data = await response.json();
-                document.getElementById('stat-followers').textContent = data.followers?.total || 0;
+                
+                // Update followers stat
+                const followersEl = document.getElementById('stat-followers');
+                if (data.followers && data.followers.total !== undefined) {
+                    animateCounter('stat-followers', data.followers.total);
+                } else {
+                    followersEl.textContent = '0';
+                }
             } catch (error) {
                 console.error('Profile error:', error);
             }
         }
 
-        // ==================== PLAYLISTS ====================
+        // ==================== PLAYLISTS (FIXED!) ====================
         let allPlaylists = [];
 
         async function fetchPlaylists(token) {
@@ -567,10 +729,12 @@
                 const data = await response.json();
                 loadingState.classList.add('hidden');
 
-                if (data.items) {
+                if (data.items && data.items.length > 0) {
                     allPlaylists = data.items;
                     renderPlaylists(allPlaylists);
                     updateStats(allPlaylists);
+                } else {
+                    playlistGrid.innerHTML = '<p class="col-span-full text-center" style="color: var(--text-secondary);">Tidak ada playlist ditemukan</p>';
                 }
             } catch (error) {
                 loadingState.classList.add('hidden');
@@ -581,17 +745,24 @@
         function updateStats(playlists) {
             const totalPlaylists = playlists.length;
             const totalTracks = playlists.reduce((sum, p) => sum + (p.tracks?.total || 0), 0);
-            const estimatedHours = Math.round((totalTracks * 3.5) / 60); // rata-rata 3.5 menit per lagu
+            const estimatedHours = Math.round((totalTracks * 3.5) / 60);
 
-            animateCounter('stat-playlists', totalPlaylists);
-            animateCounter('stat-tracks', totalTracks);
-            animateCounter('stat-hours', estimatedHours);
+            // Animate counters dengan delay
+            setTimeout(() => animateCounter('stat-playlists', totalPlaylists), 200);
+            setTimeout(() => animateCounter('stat-tracks', totalTracks), 400);
+            setTimeout(() => animateCounter('stat-hours', estimatedHours), 600);
         }
 
         function animateCounter(id, target) {
             const el = document.getElementById(id);
+            if (!el) return;
+            
             let current = 0;
-            const increment = target / 50;
+            const duration = 1500; // 1.5 detik
+            const steps = 50;
+            const increment = target / steps;
+            const stepDuration = duration / steps;
+            
             const timer = setInterval(() => {
                 current += increment;
                 if (current >= target) {
@@ -600,7 +771,7 @@
                 } else {
                     el.textContent = Math.floor(current).toLocaleString();
                 }
-            }, 30);
+            }, stepDuration);
         }
 
         function renderPlaylists(playlists) {
@@ -627,13 +798,6 @@
                 card.setAttribute('data-aos', 'fade-up');
                 card.setAttribute('data-aos-delay', (index * 50).toString());
                 
-                // Dynamic background on hover
-                card.addEventListener('mouseenter', () => {
-                    if (playlist.images?.[0]?.dominant_color) {
-                        updateDynamicBackground(playlist.images[0].dominant_color);
-                    }
-                });
-                
                 card.innerHTML = `
                     <div class="relative mb-4 overflow-hidden rounded-xl aspect-square">
                         <img src="${imageUrl}" alt="${name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
@@ -644,14 +808,169 @@
                         </div>
                     </div>
                     <h3 class="font-bold text-lg truncate mb-1 group-hover:text-[#1DB954] transition">${name}</h3>
-                    <p class="text-sm text-gray-400 truncate">By ${owner} • ${tracks} lagu</p>
-                    ${description ? `<p class="text-xs text-gray-500 mt-2 line-clamp-2">${description}</p>` : ''}
+                    <p class="text-sm truncate" style="color: var(--text-secondary);">By ${owner} • ${tracks} lagu</p>
+                    ${description ? `<p class="text-xs mt-2 line-clamp-2" style="color: var(--text-secondary);">${description}</p>` : ''}
                 `;
 
                 grid.appendChild(card);
             });
             
             AOS.refresh();
+        }
+
+        // ==================== TOP ARTISTS ====================
+        async function fetchTopArtists(token) {
+            try {
+                const response = await fetch('https://api.spotify.com/v1/me/top/artists?limit=6&time_range=medium_term', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                
+                if (data.items) {
+                    renderTopArtists(data.items);
+                }
+            } catch (error) {
+                console.error('Top artists error:', error);
+            }
+        }
+
+        function renderTopArtists(artists) {
+            const container = document.getElementById('top-artists');
+            container.innerHTML = '';
+
+            artists.forEach((artist, index) => {
+                const imageUrl = artist.images?.[0]?.url || 'https://via.placeholder.com/150/1DB954/000000?text=♪';
+                const card = document.createElement('div');
+                card.className = 'top-card rounded-xl p-4 text-center cursor-pointer';
+                card.setAttribute('data-aos', 'zoom-in');
+                card.setAttribute('data-aos-delay', (index * 100).toString());
+                
+                card.innerHTML = `
+                    <img src="${imageUrl}" alt="${artist.name}" class="w-24 h-24 rounded-full mx-auto mb-3 object-cover">
+                    <h4 class="font-bold text-sm truncate">${artist.name}</h4>
+                    <p class="text-xs" style="color: var(--text-secondary);">${artist.followers.total.toLocaleString()} followers</p>
+                `;
+                
+                card.addEventListener('click', () => {
+                    window.open(artist.external_urls.spotify, '_blank');
+                });
+                
+                container.appendChild(card);
+            });
+            
+            AOS.refresh();
+        }
+
+        // ==================== TOP TRACKS ====================
+        async function fetchTopTracks(token) {
+            try {
+                const response = await fetch('https://api.spotify.com/v1/me/top/tracks?limit=6&time_range=medium_term', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                
+                if (data.items) {
+                    renderTopTracks(data.items);
+                }
+            } catch (error) {
+                console.error('Top tracks error:', error);
+            }
+        }
+
+        function renderTopTracks(tracks) {
+            const container = document.getElementById('top-tracks');
+            container.innerHTML = '';
+
+            tracks.forEach((track, index) => {
+                const imageUrl = track.album.images?.[0]?.url || 'https://via.placeholder.com/60/1DB954/000000?text=♪';
+                const item = document.createElement('div');
+                item.className = 'top-card rounded-xl p-3 flex items-center gap-3 cursor-pointer';
+                item.setAttribute('data-aos', 'fade-left');
+                item.setAttribute('data-aos-delay', (index * 100).toString());
+                
+                item.innerHTML = `
+                    <div class="text-2xl font-black text-[#1DB954] w-8">${index + 1}</div>
+                    <img src="${imageUrl}" alt="${track.name}" class="w-14 h-14 rounded-lg object-cover">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-sm truncate">${track.name}</h4>
+                        <p class="text-xs truncate" style="color: var(--text-secondary);">${track.artists.map(a => a.name).join(', ')}</p>
+                    </div>
+                `;
+                
+                item.addEventListener('click', () => {
+                    window.open(track.external_urls.spotify, '_blank');
+                });
+                
+                container.appendChild(item);
+            });
+            
+            AOS.refresh();
+        }
+
+        // ==================== RECENTLY PLAYED ====================
+        async function fetchRecentlyPlayed(token) {
+            try {
+                const response = await fetch('https://api.spotify.com/v1/me/player/recently-played?limit=10', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                
+                if (data.items) {
+                    renderRecentlyPlayed(data.items);
+                }
+            } catch (error) {
+                console.error('Recently played error:', error);
+            }
+        }
+
+        function renderRecentlyPlayed(items) {
+            const container = document.getElementById('recently-played');
+            container.innerHTML = '';
+
+            items.forEach((item, index) => {
+                const track = item.track;
+                const imageUrl = track.album.images?.[0]?.url || 'https://via.placeholder.com/60/1DB954/000000?text=♪';
+                const playedAt = new Date(item.played_at);
+                const timeAgo = getTimeAgo(playedAt);
+                
+                const el = document.createElement('div');
+                el.className = 'recent-item rounded-xl p-4 flex items-center gap-4 cursor-pointer';
+                el.setAttribute('data-aos', 'fade-up');
+                el.setAttribute('data-aos-delay', (index * 50).toString());
+                
+                el.innerHTML = `
+                    <img src="${imageUrl}" alt="${track.name}" class="w-16 h-16 rounded-lg object-cover">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold truncate">${track.name}</h4>
+                        <p class="text-sm truncate" style="color: var(--text-secondary);">${track.artists.map(a => a.name).join(', ')}</p>
+                        <p class="text-xs mt-1" style="color: var(--text-secondary);">${timeAgo}</p>
+                    </div>
+                    <a href="${track.external_urls.spotify}" target="_blank" class="text-[#1DB954] hover:scale-110 transition">
+                        <i class="fa-brands fa-spotify text-2xl"></i>
+                    </a>
+                `;
+                
+                el.addEventListener('click', (e) => {
+                    if (e.target.tagName !== 'A') {
+                        window.open(track.external_urls.spotify, '_blank');
+                    }
+                });
+                
+                container.appendChild(el);
+            });
+            
+            AOS.refresh();
+        }
+
+        function getTimeAgo(date) {
+            const seconds = Math.floor((new Date() - date) / 1000);
+            if (seconds < 60) return 'Baru saja';
+            const minutes = Math.floor(seconds / 60);
+            if (minutes < 60) return `${minutes} menit lalu`;
+            const hours = Math.floor(minutes / 60);
+            if (hours < 24) return `${hours} jam lalu`;
+            const days = Math.floor(hours / 24);
+            return `${days} hari lalu`;
         }
 
         // ==================== SEARCH ====================
@@ -664,7 +983,7 @@
             renderPlaylists(filtered);
         });
 
-        // ==================== MINI PLAYER TOGGLE ====================
+        // ==================== MINI PLAYER ====================
         const miniPlayer = document.getElementById('mini-player');
         const miniClose = document.getElementById('mini-close');
         
